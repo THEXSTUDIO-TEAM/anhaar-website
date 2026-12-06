@@ -212,13 +212,9 @@ for (const page of PAGES) {
 
 // ---------------------------------------------------------------- sitemap
 
-const today = new Date().toISOString().slice(0, 10);
 const urls = PAGES.map(
   (p) => `  <url>
     <loc>${abs(p.slug === '' ? '/' : `/${p.slug}/`)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${p.changefreq || 'monthly'}</changefreq>
-    <priority>${p.priority || '0.8'}</priority>
   </url>`,
 ).join('\n');
 
