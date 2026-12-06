@@ -743,3 +743,23 @@ body .lightbox{background:#f4ecdf}
 /* The original immersive photo hero is intentionally preserved. */
 body .hero{border-color:#a7834a66}
 @media(max-width:1000px){body .resizable-header #navigation{background:#f4ecdf;border-color:#a7834a70;box-shadow:0 20px 45px #6a4f2833}body .resizable-header .menu-toggle{background:#e9d9bd;border-color:#a7834a70}.resizable-header .nav-mobile-footer>button{background:#c4a06a;color:#2f2417}body .resizable-header #navigation>a{border-color:#a7834a33}}
+
+/* ---- FAQ: answer blocks for search and AI engines ---- */
+.faq{background:var(--forest-900);border:1px solid #d0b17b3d;border-radius:20px}
+.faq .section-heading{margin-bottom:1.2rem}
+.faq-list{margin-top:1rem;border-top:1px solid #d0b17b3d}
+.faq-item{border-bottom:1px solid #d0b17b3d}
+.faq-item>summary{display:flex;align-items:center;justify-content:space-between;gap:1.6rem;padding:1.4rem .2rem;cursor:pointer;list-style:none;color:var(--ivory);font-family:'Lora',Georgia,serif;font-size:1.06rem;line-height:1.5;transition:color .2s ease}
+.faq-item>summary::-webkit-details-marker{display:none}
+.faq-item>summary::marker{content:''}
+.faq-item>summary:hover{color:var(--gold-bright)}
+.faq-q{max-width:46rem}
+.faq-mark{position:relative;flex:0 0 20px;width:20px;height:20px;border:1px solid #d0b17b80;border-radius:50%}
+.faq-mark::before,.faq-mark::after{content:'';position:absolute;top:50%;left:50%;background:var(--gold-bright);transform:translate(-50%,-50%)}
+.faq-mark::before{width:9px;height:1px}
+.faq-mark::after{width:1px;height:9px;transition:transform .25s ease,opacity .2s ease}
+.faq-item[open] .faq-mark::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.faq-answer{max-width:52rem;padding:0 .2rem 1.6rem}
+.faq-answer p{margin:0;color:var(--sage);font-size:.98rem;line-height:1.75}
+.faq-item>summary:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:4px}
+@media(max-width:760px){.faq{border-radius:16px}.faq-item>summary{font-size:.98rem;gap:1rem;padding:1.15rem .1rem}.faq-answer p{font-size:.94rem}}

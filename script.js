@@ -36,7 +36,7 @@ const gallery=document.querySelector('#gallery-grid');
 const galleryOrder=['turquoise-shawl','carved-elephant','pashmina-garden','rose-paisley','gemstones','ivory-room-carpet','emerald-shawl','painted-vases','silk-textile','blue-paisley','silver-jewellery','crimson-shawl','heritage-carpet','fine-embroidery','pashmina-portrait','sapphire-shawl','floral-embroidery'];
 let currentFilter='all', lightboxSet=galleryOrder, photoIndex=0, currentCollection='';
 function imageButton(id,lightbox=true){const p=photoMap[id];const b=document.createElement('button');b.className='image-button';b.setAttribute('aria-label','Enlarge '+p[1]);b.dataset.lightbox=id;const img=document.createElement('img');img.src=imageSource(id);img.alt=p[1];img.loading='lazy';b.append(img);return b;}
-function renderGallery(filter){currentFilter=filter;gallery.replaceChildren();galleryOrder.filter(id=>filter==='all'||photoMap[id][2]===filter).forEach(id=>{const b=imageButton(id);b.className='gallery-item';const label=document.createElement('span');label.textContent=photoMap[id][1]+' ↗';b.append(label);gallery.append(b);});}
+function renderGallery(filter){currentFilter=filter;if(!gallery)return;gallery.replaceChildren();galleryOrder.filter(id=>filter==='all'||photoMap[id][2]===filter).forEach(id=>{const b=imageButton(id);b.className='gallery-item';const label=document.createElement('span');label.textContent=photoMap[id][1]+' ↗';b.append(label);gallery.append(b);});}
 renderGallery('all');
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));});renderGallery(button.dataset.filter);}));
 const dialogs=[...document.querySelectorAll('dialog')];
@@ -147,7 +147,7 @@ function registerEntrances(root=document){
  });
 }
 registerEntrances();
-new MutationObserver(()=>registerEntrances(gallery)).observe(gallery,{childList:true});
+if(gallery)new MutationObserver(()=>registerEntrances(gallery)).observe(gallery,{childList:true});
 const ornamentObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('motion-in-view',e.isIntersecting)));
 document.querySelectorAll('.tiny-star,.about-flower,.contact-star').forEach(el=>ornamentObserver.observe(el));
 const parallaxItems=[...document.querySelectorAll('.hero-photo,.story-visual img,.about-main-photo img')];
