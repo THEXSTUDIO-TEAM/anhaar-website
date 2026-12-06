@@ -168,3 +168,55 @@ TypeScript and the production build pass. The production static build and offlin
 
 ### Owner's gold emblem restored in React navigation
 The supplied WhatsApp logo photo is retained as assets/anhaar-logo-original.jpg, with the existing transparent extraction assets/anhaar-logo.png used in the React navbar and mobile Sheet. Generic Navigation/Compass icons have been replaced by this emblem; functional menu and arrow icons remain Lucide. The same emblem already appears in the footer and favicon. Its gold finish is unchanged, and standalone/offline delivery resolves the image from the embedded asset map.
+
+---
+
+## SEO / AEO edition: multi-page architecture
+
+The site is now generated as a static, crawlable multi-page site for **https://www.anhaarartsemporium.store/**.
+
+### Pages
+
+| URL | Purpose |
+| --- | --- |
+| `/` | Homepage: store, collections, story, FAQ, contact |
+| `/pashmina-shawls/` | Kashmiri Pashmina, kani and sozni shawls |
+| `/silver-jewellery/` | Traditional silver jewellery |
+| `/gemstones/` | Precious stones and gemstones |
+| `/decorative-art/` | Marble vases and handcrafted objects |
+| `/embroidered-textiles/` | Sozni and crewel embroidery |
+| `/carpets-rugs/` | Hand-knotted carpets and rugs |
+| `/kashmiri-art-shop-chennai/` | Location and visit page |
+
+### How the build works
+
+- `src/pages/*.html` holds the body content for each page.
+- `src/content/site.mjs` holds the single source of truth for business facts (NAP, collections).
+- `src/content/pages.mjs` holds per-page titles, descriptions, breadcrumbs and FAQs.
+- `src/partials/head.html` is the shared document head template.
+- `scripts/build-pages.mjs` composes the pages, injects JSON-LD (`Store`, `WebSite`, `WebPage`/`CollectionPage`, `BreadcrumbList`, `FAQPage`), and writes `index.html`, `<slug>/index.html` and `public/sitemap.xml`.
+- `npm run build` runs the page build first (`prebuild`), then `tsc --noEmit && vite build`.
+
+Every page has one `<h1>`, a unique title and description, a self-referencing canonical, Open Graph and Twitter cards, a preloaded LCP image, and links to every collection in the footer.
+
+### Crawl and answer-engine files
+
+- `public/robots.txt` — allows every crawler, explicitly includes GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot and Google-Extended.
+- `public/sitemap.xml` — regenerated on every build from `src/content/pages.mjs`.
+- `public/llms.txt` — a plain-text summary of the business, collections and craft context for AI assistants.
+- `public/site.webmanifest`, favicon set, `apple-touch-icon`, 1200×630 `og-image.jpg`.
+- `public/CNAME` — `www.anhaarartsemporium.store`, so the custom domain survives Actions-based Pages deploys.
+
+### Images and fonts
+
+- Original photographs stay in `assets/`. Web derivatives are in `public/media/webp/` at two widths and are referenced with `srcset` and explicit `width`/`height`.
+- Fonts are subset to Latin and converted to WOFF2 in `public/media/fonts/`, reducing the font payload from about 4.7 MB to about 0.55 MB.
+
+### DNS cutover (manual)
+
+1. In GitHub → Settings → Pages, set the custom domain to `www.anhaarartsemporium.store`.
+2. At the DNS provider, change the `www` CNAME to `thexstudio-team.github.io`.
+3. Wait for the GitHub certificate to be issued, then confirm `https://www.anhaarartsemporium.store/` loads.
+4. Repoint the apex `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+5. Enable **Enforce HTTPS** in Pages settings.
+6. Remove the domain from Vercel so it stops serving a duplicate build.
