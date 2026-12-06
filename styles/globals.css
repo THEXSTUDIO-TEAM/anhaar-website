@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* shadcn semantic tokens follow the owner's beige palette. No global reset. */
+:root{--background:38 46% 92%;--foreground:33 30% 18%;--primary:36 44% 59%;--primary-foreground:33 35% 14%;--secondary:37 35% 85%;--secondary-foreground:33 28% 25%;--muted:37 30% 85%;--muted-foreground:33 25% 35%;--accent:37 40% 83%;--accent-foreground:33 30% 20%;--destructive:0 68% 42%;--destructive-foreground:0 0% 100%;--border:36 28% 69%;--input:36 28% 69%;--ring:36 40% 46%;--radius:.75rem}

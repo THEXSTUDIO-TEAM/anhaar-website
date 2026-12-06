@@ -1,0 +1,51 @@
+/* React navigation is isolated from the static portfolio's historic nav rules. */
+#navigation-root{height:103px}
+.animated-nav-shell{position:fixed;top:22px;left:50%;translate:-50% 0;transform:none;width:max-content;max-width:calc(100vw - 28px);z-index:50;padding:0;margin:0;pointer-events:none}
+.animated-navigation{position:relative;pointer-events:auto;display:flex!important;align-items:center;overflow:hidden;height:64px;min-width:56px;max-width:calc(100vw - 28px);padding:0;margin:0!important;gap:0!important;background:#f4ecdfed;border:1px solid #b1956070;border-radius:999px;box-shadow:0 9px 30px #694c2526,0 2px 5px #694c2508;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);isolation:isolate}
+.nav-expanded-content{display:flex;align-items:center;flex-shrink:0;height:64px;padding:0 8px 0 20px;gap:27px;width:max-content;white-space:nowrap}
+.animated-navigation a{position:relative;text-decoration:none;padding:0;margin:0;color:#70552e}
+.animated-navigation .react-nav-brand{display:flex;align-items:center;gap:11px;flex:none}
+.react-nav-brand>svg{width:25px;height:25px;color:#a7834a;stroke-width:1.4}
+.react-nav-brand>span{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-size:24px;font-weight:600;line-height:1;letter-spacing:2.3px;color:#49351f}
+.react-nav-brand small{display:block;font-family:'Manrope',Arial,sans-serif;font-size:5px;letter-spacing:1.7px;font-weight:700;color:#9c783f;margin-top:6px}
+.react-nav-links{display:flex;align-items:center;gap:4px}
+.animated-navigation .react-nav-link{position:relative;display:block;font-family:'Manrope',Arial,sans-serif!important;font-size:11px;font-weight:600;line-height:1.4;padding:11px 12px;color:#7d6441;white-space:nowrap;transition:background .25s,color .25s;border-radius:24px}
+.animated-navigation .react-nav-link.is-active{background:#e8d8bcd9;color:#694a1a;font-weight:700}
+.animated-navigation .react-nav-link:hover{color:#694a1a;background:#eadcc66b}
+.animated-navigation .react-nav-link:after{display:none}
+.animated-navigation .react-nav-enquire{display:flex;gap:12px;align-items:center;font-family:'Manrope',Arial,sans-serif!important;font-size:10px;font-weight:700;height:45px;padding:0 18px;background:#c4a06a;color:#30220d;border:1px solid #a7834a30;border-radius:25px;cursor:pointer;box-shadow:none}
+.react-nav-enquire svg{width:17px;height:17px;stroke-width:1.5}
+.animated-navigation .react-nav-expand{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;padding:0;margin:0;background:transparent;color:#886128;cursor:pointer;width:100%;height:100%}
+.react-nav-expand>svg{width:23px;height:23px;stroke-width:1.5}
+.animated-navigation.is-collapsed{height:56px}
+.animated-navigation.is-collapsed .nav-expanded-content{pointer-events:none;user-select:none}
+.animated-navigation .react-mobile-toggle{display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid #b1956059;border-radius:50%;background:#eadcc3;color:#886128;flex:none}
+.react-mobile-toggle svg{width:20px;height:20px;stroke-width:1.5}
+.animated-navigation :is(a,button):focus-visible,.anhaar-mobile-sheet :is(a,button):focus-visible{outline:2px solid #9c783f;outline-offset:3px}
+.anhaar-sheet-overlay{position:fixed;inset:0;z-index:90;background:#33241088;backdrop-filter:blur(5px)}
+.anhaar-mobile-sheet{position:fixed;z-index:100;inset:0 0 0 auto;width:min(400px,92vw);max-width:92vw;height:100dvh;max-height:100dvh;overflow-y:auto;padding:43px 28px 30px;display:flex;flex-direction:column;gap:0;background:#f4ecdf;color:#49351f;border:0;border-left:1px solid #a7834a70;box-shadow:-15px 0 50px #33241026}
+.anhaar-mobile-sheet [data-state]{box-sizing:border-box}
+.anhaar-mobile-sheet>div:first-child{text-align:left;align-items:start;gap:0}
+.anhaar-mobile-sheet .sheet-compass{width:31px;height:31px;color:#a7834a;stroke-width:1.3;margin-bottom:22px}
+body .anhaar-mobile-sheet h2{font-family:'Cormorant Garamond',Garamond,Georgia,serif!important;font-size:37px;font-weight:500;letter-spacing:-.5px;line-height:1.1;margin:0;color:#594221;padding:0}
+body .anhaar-mobile-sheet p{font-family:'Lora',Georgia,serif!important;font-size:11px;font-weight:500;line-height:1.85;color:#826b48;margin:10px 0 0}
+.anhaar-mobile-sheet .anhaar-sheet-close{position:absolute;top:18px;right:18px;width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid #a7834a66;background:#eadcc3;border-radius:50%;color:#886128;opacity:1}
+.anhaar-sheet-close svg{width:17px;height:17px}
+.anhaar-mobile-sheet .sheet-navigation{display:block;margin:25px 0 23px;padding:0;border:0;background:transparent;gap:0}
+.anhaar-mobile-sheet .sheet-navigation a{display:flex;align-items:center;gap:16px;font-family:'Cormorant Garamond',Garamond,Georgia,serif!important;font-size:27px;font-weight:500;color:#6b5129;line-height:1.15;padding:13px 0;border-bottom:1px solid #a7834a33;text-decoration:none}
+.anhaar-mobile-sheet .sheet-navigation a>span{font-family:'Manrope',Arial,sans-serif!important;font-size:8px;font-weight:700;letter-spacing:1px;color:#a7834a}
+.anhaar-mobile-sheet .sheet-navigation a>svg{margin-left:auto;width:18px;height:18px;color:#a7834a;stroke-width:1.3}
+.anhaar-mobile-sheet .sheet-navigation a[aria-current]{color:#95691e;font-weight:600}
+.anhaar-mobile-sheet .sheet-enquiry{width:100%;min-height:46px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 17px;font-family:'Manrope',Arial,sans-serif!important;font-size:11px;font-weight:700;background:#c4a06a;color:#30220d;border:1px solid #a7834a40;border-radius:25px}
+.sheet-enquiry svg{width:18px;height:18px}
+body .anhaar-mobile-sheet .sheet-signature{font-family:'Manrope',Arial,sans-serif!important;font-size:7px;font-weight:700;letter-spacing:1px;color:#9c783f;line-height:2;margin-top:24px}
+@media(max-width:900px){#navigation-root{height:94px}.animated-nav-shell{top:16px}.animated-navigation{height:62px}.nav-expanded-content{height:62px;width:min(370px,calc(100vw - 28px));justify-content:space-between;gap:30px;padding:0 10px 0 20px}.animated-navigation.is-collapsed{height:56px}.react-nav-brand>span{font-size:25px}.react-nav-brand>svg{width:27px;height:27px}}
+@media(max-height:700px){.anhaar-mobile-sheet{padding-top:29px}.anhaar-mobile-sheet .sheet-compass{margin-bottom:14px}.anhaar-mobile-sheet .sheet-navigation{margin:20px 0}.anhaar-mobile-sheet .sheet-navigation a{padding:10px 0;font-size:24px}}
+@media(prefers-reduced-motion:reduce){.animated-nav-shell *,.anhaar-mobile-sheet,.anhaar-sheet-overlay{animation:none!important;transition:none!important}}
+.motion-paused .anhaar-mobile-sheet,.motion-paused .anhaar-sheet-overlay{animation:none!important;transition:none!important}
+/* Neutralise older page-wide mobile nav positioning inside the Radix sheet. */
+.anhaar-mobile-sheet .sheet-navigation{position:static;inset:auto;width:100%;height:auto;max-height:none;overflow:visible;box-shadow:none;flex:none;z-index:auto;border-radius:0}
+/* Owner-supplied gold emblem; transparent asset preserves its original finish. */
+.animated-navigation .react-nav-brand .react-nav-logo{display:block;flex:none;width:40px;height:38px;object-fit:contain;filter:none}
+.anhaar-mobile-sheet .sheet-brand-logo{display:block;width:49px;height:46px;object-fit:contain;margin-bottom:21px;filter:none}
+@media(max-width:900px){.animated-navigation .react-nav-brand .react-nav-logo{width:38px;height:36px}}

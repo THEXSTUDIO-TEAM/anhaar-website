@@ -1,0 +1,1 @@
+interface Window { ANHAAR_CONFIG?: {established?:number;address?:string;phone?:string;email?:string;whatsapp?:string;mapUrl?:string;instagram?:string;facebook?:string}; EMBEDDED_IMAGES?:Record<string,string>; }
