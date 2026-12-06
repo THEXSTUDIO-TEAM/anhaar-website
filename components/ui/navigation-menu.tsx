@@ -17,7 +17,7 @@ const collapsedIconVariants:Variants={expanded:{opacity:0,scale:.8,transition:{d
 function useSiteMotionPaused(){const [paused,setPaused]=React.useState(false);React.useEffect(()=>{const sync=()=>setPaused(document.documentElement.classList.contains('motion-paused'));sync();const observer=new MutationObserver(sync);observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});return()=>observer.disconnect();},[]);return paused;}
 export interface AnimatedNavFramerProps{items?:NavItem[];className?:string}
 export function AnimatedNavFramer({items=anhaarNavItems,className}:AnimatedNavFramerProps){
- const logoSrc=window.EMBEDDED_IMAGES?.["anhaar-logo"]||"assets/anhaar-logo.png";
+ const logoSrc=window.EMBEDDED_IMAGES?.["anhaar-logo"]||"/media/anhaar-logo.png";
  const [isExpanded,setExpanded]=React.useState(true);
  const [sheetOpen,setSheetOpen]=React.useState(false);
  const [active,setActive]=React.useState(()=>window.location.hash||'#home');

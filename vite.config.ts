@@ -38,7 +38,6 @@ export default defineConfig({
       name: 'preserve-original-gallery-assets',
       closeBundle() {
         cpSync(`${root}/assets`, `${root}/dist/assets`, { recursive: true });
-        cpSync(`${root}/fonts`, `${root}/dist/fonts`, { recursive: true });
       },
     },
   ],

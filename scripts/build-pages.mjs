@@ -122,7 +122,7 @@ const buildGraph = (page) => {
     isPartOf: { '@id': `${SITE.url}/#website` },
     about: { '@id': `${SITE.url}/#store` },
     inLanguage: 'en-IN',
-    primaryImageOfPage: { '@type': 'ImageObject', url: abs(SITE.ogImage) },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(page.heroImage || SITE.ogImage) },
   });
 
   const bc = breadcrumbFor(page);
@@ -178,6 +178,16 @@ for (const page of PAGES) {
   let body = read(`src/pages/${page.body}`);
   body = body.replace(/{{FAQ}}/, renderFaq(p));
 
+  // Preload whichever image the page marks as its LCP candidate.
+  const heroTag = body.match(/<img[^>]*fetchpriority="high"[^>]*>/)?.[0] || '';
+  const heroSrc = heroTag.match(/src="([^"]+)"/)?.[1];
+  const heroSrcset = heroTag.match(/srcset="([^"]+)"/)?.[1];
+  const heroSizes = heroTag.match(/sizes="([^"]+)"/)?.[1];
+  const preload = heroSrc
+    ? `<link rel="preload" as="image" href="${heroSrc}"${heroSrcset ? ` imagesrcset="${heroSrcset}"` : ''}${heroSizes ? ` imagesizes="${heroSizes}"` : ''} fetchpriority="high">`
+    : '';
+  p.heroImage = heroSrc || SITE.ogImage;
+
   // On sub-pages, in-page anchors in the shared footer must point back to the homepage.
   const footerHtml = page.slug === '' ? footer : footer.replace(/href="#/g, 'href="/#');
 
@@ -187,6 +197,7 @@ for (const page of PAGES) {
     .replace(/{{CANONICAL}}/g, canonical)
     .replace(/{{OG_IMAGE}}/g, abs(SITE.ogImage))
     .replace(/{{OG_IMAGE_ALT}}/g, esc(SITE.ogImageAlt))
+    .replace(/{{PRELOAD}}/g, preload)
     .replace(/{{BODY_ATTR}}/g, page.nav === 'home' ? '' : ' data-page="collection"')
     .replace(/{{SCHEMA}}/g, `<script type="application/ld+json">${JSON.stringify(buildGraph(p))}</script>`)
     .replace(/{{MAIN}}/g, body.trim())

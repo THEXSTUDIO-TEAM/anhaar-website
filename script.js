@@ -20,7 +20,7 @@ const photos = [
  ['pashmina-portrait','Pashmina kani shawls handmade','textiles'],
  ['pashmina-garden','Pashmina kani shawls handmade','textiles']
 ];
-const imageSource=id=>window.EMBEDDED_IMAGES?.[id]||('assets/'+id+'.jpg');
+const imageSource=id=>window.EMBEDDED_IMAGES?.[id]||('/media/webp/'+id+'.webp');
 const photoMap = Object.fromEntries(photos.map(p=>[p[0],p]));
 const collections = {
  shawls:{title:'Kashmiri Pashmina & Embroidered Shawls',description:'Discover beautiful drapes, delicate motifs and textures to treasure. Enquire with us to learn more about individual pieces and availability.',images:['pashmina-portrait','pashmina-garden','sapphire-shawl','turquoise-shawl','crimson-shawl','emerald-shawl']},
