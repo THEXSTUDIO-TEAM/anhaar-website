@@ -804,3 +804,39 @@ body[data-page="collection"]{background:var(--forest-950)}
 .card-heading h3 a{color:inherit;text-decoration:none}
 .card-heading h3 a:hover{color:#a07832}
 .image-button:focus-visible,.view-link:focus-visible,.footer-link-group>a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:4px;border-radius:6px}
+/* FAQ on collection pages sits inside the page rhythm, not the homepage grid */
+body[data-page="collection"] .faq{max-width:1100px;margin:10px auto 90px;padding:56px 4%;background:#efe4d1;border:1px solid #a7834a4d}
+body[data-page="collection"] .faq h2{color:#302a20}
+body[data-page="collection"] .faq .eyebrow,
+body[data-page="collection"] .faq .eyebrow span{color:#80602e}
+body[data-page="collection"] .faq .heading-aside p{color:#5f5748}
+body[data-page="collection"] .faq-list,
+body[data-page="collection"] .faq-item{border-color:#a7834a55}
+body[data-page="collection"] .faq-item>summary{color:#3d3021}
+body[data-page="collection"] .faq-item>summary:hover{color:#8a6a2c}
+body[data-page="collection"] .faq-answer p{color:#5f5748}
+body[data-page="collection"] .faq-mark{border-color:#a7834a80}
+body[data-page="collection"] .faq-mark::before,
+body[data-page="collection"] .faq-mark::after{background:#8a6a2c}
+@media(max-width:760px){body[data-page="collection"] .faq{margin:6px 6% 64px;padding:40px 6%}}
+/* Collection page typography: the global warm theme forces dark ink, so set
+   the on-dark values explicitly for these pages. */
+body[data-page="collection"] .ch-hero h1{color:#f3ecdf}
+body[data-page="collection"] .ch-hero h1 em{color:#e4c995}
+body[data-page="collection"] .ch-hero .lead{color:#d3c8b8}
+body[data-page="collection"] .ch-hero .eyebrow{color:#c8a76f}
+body[data-page="collection"] .ch-body h2{color:#f3ecdf}
+body[data-page="collection"] .ch-body p,
+body[data-page="collection"] .ch-body ul,
+body[data-page="collection"] .ch-body li{color:#d3c8b8}
+body[data-page="collection"] .ch-body strong{color:#f3ecdf}
+body[data-page="collection"] .ch-body a{color:#e4c995}
+body[data-page="collection"] .crumbs{color:#a99a86}
+body[data-page="collection"] .crumbs a{color:#d6b57e}
+body[data-page="collection"] .crumbs span[aria-current]{color:#f3ecdf}
+body[data-page="collection"] .ch-related h2{color:#f3ecdf}
+body[data-page="collection"] .ch-related-card{background:#2b2417;border-color:#a7834a4d}
+body[data-page="collection"] .ch-related-card strong{color:#f3ecdf}
+body[data-page="collection"] .ch-related-card em{color:#c0b3a0}
+body[data-page="collection"] .ch-cta-inner h2{color:#302a20}
+body[data-page="collection"] .ch-cta-inner h2 em{color:#8a6a2c}
